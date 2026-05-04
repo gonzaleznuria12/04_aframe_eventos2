@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Eventos manos - Fase 1</title>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+
+    <script>
+      AFRAME.registerComponent('cambiacolor', {
+        init: function () {
+          this.el.addEventListener('click', () => {
+            const colorAleatorio = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+            this.el.setAttribute('color', colorAleatorio);
+          });
+        }
+      });
+    </script>
+  </head>
+
+  <body>
+    <a-scene>
+      <a-entity camera look-controls wasd-controls position="0 1.6 4">
+        <a-cursor></a-cursor>
+      </a-entity>
+
+      <a-box cambiacolor position="-2 1 -3" color="red"></a-box>
+      <a-box cambiacolor position="0 1 -3" color="green"></a-box>
+      <a-box cambiacolor position="2 1 -3" color="blue"></a-box>
+
+      <a-plane position="0 0 -3" rotation="-90 0 0" width="8" height="6" color="#7BC8A4"></a-plane>
+      <a-sky color="#ECECEC"></a-sky>
+    </a-scene>
+  </body>
+</html>
